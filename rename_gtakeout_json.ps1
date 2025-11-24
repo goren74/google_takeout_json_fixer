@@ -20,8 +20,8 @@ foreach ($directory in $directories) {
 
   # get all json files, get corresponding image/video files, rename json files
   foreach ($imageFile in $files | Where-Object { $_.Extension -ne '.json' }) {
-    $escapedBaseName = [regex]::Escape($imageFile.BaseName)
-    $jsonFile = $files | Where-Object { $_.Name -match $escapedBaseName + '\..*$' -and $_.Extension -eq '.json' } | Select-Object -First 1
+    $escapedName = [regex]::Escape($imageFile.Name)
+    $jsonFile = $files | Where-Object { $_.Name -match $escapedName + '\..*$' -and $_.Extension -eq '.json' } | Select-Object -First 1
       
     if ($jsonFile) {
       $newName = "$($imageFile.Name).json"
